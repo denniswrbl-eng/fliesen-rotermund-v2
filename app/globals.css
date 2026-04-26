@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+/*
+ * Design-Tokens — Fliesen Rotermund Hamm
+ * "Handwerk Made in Hamm. Premium ohne Pose."
+ *
+ * Light-Mode default. Kein Dark-Mode.
+ * Begründung der Palette siehe tech/Site-Spec-v2.md.
+ */
+
+@theme {
+  /* ─── Farben ─── */
+  --color-bg: #f7f2e9; /* warmes Creme, Naturstein-/Backsteinhof */
+  --color-paper: #fcfaf5; /* Cards, leicht abgesetzt */
+  --color-ink: #1c1b1a; /* dunkles Anthrazit, kein reines Schwarz */
+  --color-ink-muted: #5c5650; /* warm-grau */
+  --color-accent: #7a2e1f; /* warmes Bordeaux/Backstein-Rot */
+  --color-accent-soft: #a85647; /* Hover, Hintergrund-Akzente */
+  --color-cta: #b8945a; /* traditionelles mattes Gold */
+  --color-cta-hover: #a07f47;
+  --color-line: #e5ddd0; /* warme Trennlinien */
+
+  /* ─── Typografie ─── */
+  --font-display: var(--font-source-serif), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* ─── Easing & Animation ─── */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-premium: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ─── Shadows ─── */
+  --shadow-sm: 0 1px 2px rgb(28 27 26 / 0.06);
+  --shadow-md: 0 8px 24px -8px rgb(28 27 26 / 0.12);
+  --shadow-lg: 0 24px 48px -16px rgb(28 27 26 / 0.18);
+
+  /* ─── Animations ─── */
+  --animate-fade-up: fade-up 0.8s var(--ease-smooth) both;
+  --animate-marquee: marquee 40s linear infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    /* Senioren-A11y: Mindest-Lesbarkeit */
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-bg);
+  }
+
+  /* Senioren-A11y: sichtbare Focus-States */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtile Korn-Textur für Hero/Heritage */
+.grain {
+  position: relative;
+}
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* Lenis Smooth Scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
