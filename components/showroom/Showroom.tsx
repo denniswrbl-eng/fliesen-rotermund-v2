@@ -2,9 +2,13 @@ import { siteConfig } from "@/lib/site-config";
 
 /**
  * Showroom-Section + Marken-Marquee.
- * Tag-1: statisches Layout, kein Marquee. Tag 4 baut Animation aus.
+ * Marquee: endloser Loop, pausiert bei Hover.
+ * Reduced-Motion-Branch in globals.css schaltet Animation aus.
  */
 export function Showroom() {
+  // Liste verdoppeln für nahtlosen Loop (translateX: 0 → -50%)
+  const brandsLoop = [...siteConfig.brands, ...siteConfig.brands];
+
   return (
     <section id="showroom" className="bg-[var(--color-paper)] py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-6 md:px-8">
@@ -26,21 +30,24 @@ export function Showroom() {
           </p>
         </div>
 
-        {/* Marken-Marquee (Tag 4 wird animiert) */}
+        {/* Marken-Marquee */}
         <div className="border-y border-[var(--color-line)] py-8">
           <p className="mb-6 text-center text-xs uppercase tracking-[0.25em] text-[var(--color-ink-muted)]">
             Wir verlegen folgende Marken
           </p>
-          <ul className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
-            {siteConfig.brands.map((brand) => (
-              <li
-                key={brand}
-                className="font-[family-name:var(--font-display)] text-xl text-[var(--color-ink-muted)] md:text-2xl"
-              >
-                {brand}
-              </li>
-            ))}
-          </ul>
+          <div className="overflow-hidden" aria-label="Marken im Showroom">
+            <ul className="marquee-track items-center gap-x-12">
+              {brandsLoop.map((brand, i) => (
+                <li
+                  key={`${brand}-${i}`}
+                  className="flex-shrink-0 font-[family-name:var(--font-display)] text-xl text-[var(--color-ink-muted)] transition-colors hover:text-[var(--color-accent)] md:text-2xl"
+                  aria-hidden={i >= siteConfig.brands.length ? "true" : undefined}
+                >
+                  {brand}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

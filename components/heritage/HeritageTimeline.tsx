@@ -1,9 +1,12 @@
+"use client";
+
 /**
  * Heritage-Timeline + Number-Counter.
- * Tag-1: statisches Layout, ohne Counter-Animation. Tag 3 baut Number-Reveal aus.
+ * Counter animiert 0→Zielwert beim ersten In-View (useCounterReveal).
  */
 
 import { siteConfig } from "@/lib/site-config";
+import { useCounterReveal } from "@/lib/hooks/useCounterReveal";
 
 export function HeritageTimeline() {
   return (
@@ -20,7 +23,7 @@ export function HeritageTimeline() {
           </h2>
         </div>
 
-        {/* Number-Counter (Tag 3 wird animiert) */}
+        {/* Animierter Number-Counter */}
         <div className="mb-20 grid grid-cols-2 gap-6 border-y border-[var(--color-line)] py-10 md:grid-cols-4 md:gap-8">
           <Stat value={siteConfig.stats.yearsActive} label="Jahre" />
           <Stat value={siteConfig.stats.generations} label="Generationen" />
@@ -50,10 +53,14 @@ export function HeritageTimeline() {
 }
 
 function Stat({ value, label, suffix }: { value: number; label: string; suffix?: string }) {
+  const { displayValue, ref } = useCounterReveal(value);
   return (
-    <div>
-      <div className="font-[family-name:var(--font-display)] text-4xl text-[var(--color-ink)] md:text-5xl">
-        {value}
+    <div ref={ref} aria-label={`${value}${suffix ?? ""} ${label}`}>
+      <div
+        className="font-[family-name:var(--font-display)] text-4xl tabular-nums text-[var(--color-ink)] md:text-5xl"
+        aria-hidden="true"
+      >
+        {displayValue}
         {suffix ?? ""}
       </div>
       <div className="mt-1 text-xs uppercase tracking-[0.2em] text-[var(--color-ink-muted)]">
