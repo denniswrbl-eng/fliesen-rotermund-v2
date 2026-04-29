@@ -102,37 +102,73 @@ export const siteConfig = {
     },
   ],
 
-  /* Leistungen — 6-Karten-Grid */
+  /* Leistungen — 6-Karten-Grid mit Hover-Detail */
   services: [
     {
       slug: "bad",
       title: "Badsanierung",
       summary: "Komplettsanierung aus einer Hand. Planung, Materialwahl, Verlegung.",
+      details: [
+        "Demontage und Entsorgung",
+        "Wand- und Bodenfliesen",
+        "Walk-in-Dusche oder Wanne",
+        "Sanitärinstallation in Koordination",
+      ],
     },
     {
       slug: "kueche",
       title: "Küche",
       summary: "Wand- und Bodenfliesen für Küchen aller Stilrichtungen.",
+      details: [
+        "Spritzschutz-Verlegung",
+        "Großformat oder Mosaik",
+        "Reinigungsfreundliche Fugen",
+        "Anpassung an Küchenmöbel",
+      ],
     },
     {
       slug: "terrasse",
       title: "Terrasse & Balkon",
       summary: "Witterungsbeständige Außenbereiche mit Stil und Substanz.",
+      details: [
+        "Frostsichere Verlegung",
+        "Drainagemörtel-System",
+        "Rutschhemmende Beläge",
+        "Sockel- und Anschlussdetails",
+      ],
     },
     {
       slug: "naturstein",
       title: "Naturstein",
       summary: "Marmor, Travertin, Granit — fachgerecht verlegt und gepflegt.",
+      details: [
+        "Materialberatung im Showroom",
+        "Imprägnierung und Versiegelung",
+        "Bodensowie Wandverlegung",
+        "Pflegehinweise inklusive",
+      ],
     },
     {
       slug: "mosaik",
       title: "Mosaik",
       summary: "Feine Mosaikarbeiten für Akzente in Bad, Küche oder Wellnessbereich.",
+      details: [
+        "Glas-, Stein- oder Metallmosaik",
+        "Akzentwände und Nischen",
+        "Maßgenaue Zuschnitte",
+        "Filigrane Fugentechnik",
+      ],
     },
     {
       slug: "barrierefrei",
       title: "Barrierefreies Bad",
       summary: "Altersgerechte Sanierung mit KfW-/Pflegekassen-Förderung.",
+      details: [
+        "Bodengleiche Dusche",
+        "Stützgriffe und Sitze",
+        "Förderantrag-Beratung",
+        "DIN-18040-konform",
+      ],
     },
   ],
 

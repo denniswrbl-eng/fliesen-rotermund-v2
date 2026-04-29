@@ -52,16 +52,16 @@ export function HeroSection() {
       />
 
       <div className="mx-auto flex max-w-7xl flex-col justify-end px-6 pb-16 pt-20 md:px-8 md:pb-24 md:pt-28">
-        {/* Eyebrow */}
+        {/* Eyebrow — Hairlines erst ab sm, sonst overflow auf 320px */}
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-8 flex items-center gap-3 text-xs uppercase tracking-[0.25em] text-[var(--color-ink-muted)]"
+          className="mb-8 flex items-center gap-3 text-[10px] uppercase tracking-[0.22em] text-[var(--color-ink-muted)] sm:text-xs sm:tracking-[0.25em]"
         >
-          <span className="h-px w-8 bg-[var(--color-accent)]" />
+          <span className="hidden h-px w-8 bg-[var(--color-accent)] sm:inline-block" />
           Echter Hammer Betrieb · seit 1948
-          <span className="h-px w-8 bg-[var(--color-accent)]" />
+          <span className="hidden h-px w-8 bg-[var(--color-accent)] sm:inline-block" />
         </motion.div>
 
         {/* Headline */}
@@ -72,7 +72,7 @@ export function HeroSection() {
             hidden: { opacity: 1 },
             visible: { opacity: 1, transition: { staggerChildren: 0.1 } },
           }}
-          className="font-[family-name:var(--font-display)] text-[clamp(2.25rem,9vw,3rem)] leading-[1.05] tracking-tight text-[var(--color-ink)] md:text-7xl lg:text-8xl"
+          className="font-[family-name:var(--font-display)] text-[clamp(1.75rem,7.5vw,3rem)] leading-[1.05] tracking-tight text-[var(--color-ink)] md:text-7xl lg:text-8xl"
         >
           {["Seit 1948.", "Drei Generationen.", "Hamms erfahrenstes"].map((line) => (
             <motion.span
@@ -118,14 +118,15 @@ export function HeroSection() {
         >
           <a
             href="#kontakt"
-            className="group inline-flex items-center justify-center gap-2 rounded-full bg-[var(--color-cta)] px-7 py-4 text-base font-medium text-[var(--color-ink)] transition-colors duration-300 hover:bg-[var(--color-cta-hover)]"
+            className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[var(--color-cta)] px-5 py-3.5 text-sm font-medium text-[var(--color-ink)] transition-colors duration-300 hover:bg-[var(--color-cta-hover)] sm:px-7 sm:py-4 sm:text-base"
           >
-            Kostenlose Beratung anfragen
+            <span className="sm:hidden">Beratung anfragen</span>
+            <span className="hidden sm:inline">Kostenlose Beratung anfragen</span>
             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
           </a>
           <a
             href={siteConfig.contact.phoneHref}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--color-ink)] px-7 py-4 text-base font-medium text-[var(--color-bg)] transition-colors duration-300 hover:bg-[var(--color-accent)]"
+            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[var(--color-ink)] px-5 py-3.5 text-sm font-medium text-[var(--color-bg)] transition-colors duration-300 hover:bg-[var(--color-accent)] sm:px-7 sm:py-4 sm:text-base"
             aria-label={`Anrufen: ${siteConfig.contact.phone}`}
           >
             <Phone className="h-4 w-4" />

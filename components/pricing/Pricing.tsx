@@ -1,5 +1,6 @@
 import { Check } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
+import { Reveal } from "@/components/ui/Reveal";
 
 /**
  * Festpreis-Pakete S/M/L für Bad-Komplettsanierung.
@@ -11,21 +12,21 @@ export function Pricing() {
   return (
     <section id="pakete" className="bg-[var(--color-bg)] py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-6 md:px-8">
-        <div className="mb-12 max-w-3xl">
-          <p className="mb-4 text-xs uppercase tracking-[0.25em] text-[var(--color-ink-muted)]">
-            Festpreis-Pakete · Bad-Komplettsanierung
-          </p>
-          <h2 className="font-[family-name:var(--font-display)] text-4xl leading-tight text-[var(--color-ink)] md:text-5xl lg:text-6xl">
-            Transparenz <span className="text-[var(--color-accent)]">ab Quadratmeter eins.</span>
-          </h2>
-        </div>
+        <Reveal>
+          <div className="mb-12 max-w-3xl">
+            <p className="mb-4 text-xs uppercase tracking-[0.25em] text-[var(--color-ink-muted)]">
+              Festpreis-Pakete · Bad-Komplettsanierung
+            </p>
+            <h2 className="font-[family-name:var(--font-display)] text-4xl leading-tight text-[var(--color-ink)] md:text-5xl lg:text-6xl">
+              Transparenz <span className="text-[var(--color-accent)]">ab Quadratmeter eins.</span>
+            </h2>
+          </div>
+        </Reveal>
 
         <div className="grid gap-6 md:grid-cols-3">
-          {siteConfig.pricingPackages.map((pkg) => (
-            <article
-              key={pkg.size}
-              className="flex flex-col rounded-2xl border border-[var(--color-line)] bg-[var(--color-paper)] p-8"
-            >
+          {siteConfig.pricingPackages.map((pkg, i) => (
+            <Reveal key={pkg.size} delay={i * 0.12}>
+              <article className="flex h-full flex-col rounded-2xl border border-[var(--color-line)] bg-[var(--color-paper)] p-8">
               <div className="mb-6">
                 <span className="font-[family-name:var(--font-display)] text-5xl text-[var(--color-accent)]">
                   {pkg.size}
@@ -58,7 +59,8 @@ export function Pricing() {
               >
                 Beratung anfragen
               </a>
-            </article>
+              </article>
+            </Reveal>
           ))}
         </div>
       </div>

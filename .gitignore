@@ -47,6 +47,15 @@ next-env.d.ts
 # OS
 Thumbs.db
 
+# Image-Build temp files (Underscore-prefixed Zwischenstufen aus
+# ImageMagick-Pipelines, vor allem in public/images/ — falls Cowork-Sandbox
+# sie nicht selbst aufräumen kann, sollen sie wenigstens nicht im Repo landen)
+_*.png
+_*.jpg
+_*.jpeg
+_*.webp
+_*.avif
+
 # Cloudflare / OpenNext
 .open-next/
 .wrangler/

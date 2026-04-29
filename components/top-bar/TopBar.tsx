@@ -35,10 +35,11 @@ export function TopBar() {
           </span>
         </div>
 
-        {/* Telefon — primärer CTA für Senioren */}
+        {/* Telefon — primärer CTA für Senioren.
+            min-h-[44px] hält Touch-Target WCAG-konform auch bei kleinem Padding. */}
         <a
           href={siteConfig.contact.phoneHref}
-          className="flex items-center gap-2 rounded-full bg-[var(--color-ink)] px-4 py-2.5 text-sm font-medium text-[var(--color-bg)] transition-colors duration-300 hover:bg-[var(--color-accent)] md:px-5 md:py-3 md:text-base"
+          className="flex min-h-[44px] items-center gap-2 rounded-full bg-[var(--color-ink)] px-4 py-2.5 text-sm font-medium text-[var(--color-bg)] transition-colors duration-300 hover:bg-[var(--color-accent)] md:px-5 md:py-3 md:text-base"
           aria-label={`Anrufen: ${siteConfig.contact.phone}`}
         >
           <Phone className="h-4 w-4" aria-hidden="true" />
