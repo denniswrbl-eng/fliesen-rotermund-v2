@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Phone, ArrowRight, Check } from "lucide-react";
 import { motion } from "motion/react";
 import { siteConfig } from "@/lib/site-config";
@@ -9,8 +10,14 @@ import { siteConfig } from "@/lib/site-config";
  * Senioren-Zielgruppe: drei Botschaften müssen in unter 2 s sitzen.
  * (1) Alteingesessen seit 1948 · (2) Hamm-lokal · (3) Ein Klick zum Anruf.
  *
- * Tag-1-Status: Layout + Tokens stehen. Hero-Bild ist Platzhalter (CSS-Gradient
- * statt echtem Foto). Tag 2 ersetzt den Gradient durch ein hochwertiges Stockfoto.
+ * Hintergrund-Stack (von unten nach oben):
+ *   1. Cream-Gradient als Fallback — wenn /images/hero.webp (noch) fehlt,
+ *      sieht's ruhig aus statt kaputt.
+ *   2. <Image> Hero-Foto — priority + fill, optimiert von Next.js zu AVIF/WebP.
+ *   3. Tint-Layer — Mobile dunklere Bottom-Up-Cream, Desktop Links-Rechts.
+ *      Sorgt für Lesbarkeit der dunklen Headline auf hellen Bildbereichen.
+ *
+ * Bild-Specs siehe public/images/README.md (2400×1600, <200 KB, warmes Licht).
  */
 export function HeroSection() {
   return (
@@ -19,18 +26,30 @@ export function HeroSection() {
       className="grain relative overflow-hidden"
       style={{ minHeight: "calc(100svh - 72px)" }}
     >
-      {/* Hero-Background-Platzhalter (Tag 2: echtes Foto) */}
-      <div className="absolute inset-0 -z-10">
-        <div
-          className="absolute inset-0 bg-gradient-to-br from-[var(--color-bg)] via-[var(--color-paper)] to-[#E8DCC6]"
-          aria-hidden="true"
-        />
-        {/* Cream-Tint-Layer für Lesbarkeit, links stark, rechts transparent */}
-        <div
-          className="absolute inset-0 bg-gradient-to-r from-[var(--color-bg)] via-[var(--color-bg)]/70 to-transparent"
-          aria-hidden="true"
+      {/* Layer 1 — Fallback-Gradient (sichtbar nur wenn Foto fehlt/lädt) */}
+      <div
+        className="absolute inset-0 -z-30 bg-gradient-to-br from-[var(--color-bg)] via-[var(--color-paper)] to-[#E8DCC6]"
+        aria-hidden="true"
+      />
+
+      {/* Layer 2 — Hero-Foto */}
+      <div className="absolute inset-0 -z-20">
+        <Image
+          src="/images/hero.webp"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          quality={80}
+          className="object-cover object-[70%_center] md:object-[60%_center]"
         />
       </div>
+
+      {/* Layer 3 — Tint für Lesbarkeit */}
+      <div
+        className="absolute inset-0 -z-10 bg-gradient-to-t from-[var(--color-bg)]/95 via-[var(--color-bg)]/60 to-[var(--color-bg)]/20 md:bg-gradient-to-r md:from-[var(--color-bg)] md:via-[var(--color-bg)]/75 md:to-transparent"
+        aria-hidden="true"
+      />
 
       <div className="mx-auto flex max-w-7xl flex-col justify-end px-6 pb-16 pt-20 md:px-8 md:pb-24 md:pt-28">
         {/* Eyebrow */}
@@ -53,7 +72,7 @@ export function HeroSection() {
             hidden: { opacity: 1 },
             visible: { opacity: 1, transition: { staggerChildren: 0.1 } },
           }}
-          className="font-[family-name:var(--font-display)] text-5xl leading-[1.05] tracking-tight text-[var(--color-ink)] md:text-7xl lg:text-8xl"
+          className="font-[family-name:var(--font-display)] text-[clamp(2.25rem,9vw,3rem)] leading-[1.05] tracking-tight text-[var(--color-ink)] md:text-7xl lg:text-8xl"
         >
           {["Seit 1948.", "Drei Generationen.", "Hamms erfahrenstes"].map((line) => (
             <motion.span
